@@ -1,15 +1,16 @@
-import { useEffect, useState } from "react";
+import { startTransition, useEffect, useState } from "react";
 import Confetti from "react-confetti";
 
+function getWindowSize() {
+  return { width: window.innerWidth, height: window.innerHeight };
+}
+
 function WindowConfetti() {
-  const [windowSize, setWindowSize] = useState({
-    width: window.innerWidth,
-    height: window.innerHeight,
-  });
+  const [windowSize, setWindowSize] = useState(getWindowSize);
 
   useEffect(() => {
     function updateSize() {
-      setWindowSize({ width: window.innerWidth, height: window.innerHeight });
+      startTransition(() => setWindowSize(getWindowSize()));
     }
     window.addEventListener("resize", updateSize);
     return () => window.removeEventListener("resize", updateSize);
