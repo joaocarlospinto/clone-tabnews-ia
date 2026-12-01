@@ -2,9 +2,10 @@
   "name": "clone-tabnews-ia",
   "version": "1.0.0",
   "description": "Implementação do https://tabnews.com.br para o https://curso.dev utilizando agentes de ia",
-  "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
   },
   "repository": {
     "type": "git",
@@ -13,7 +14,6 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
   "bugs": {
     "url": "https://github.com/joaocarlospinto/clone-tabnews-ia/issues"
   },
