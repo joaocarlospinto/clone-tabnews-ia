@@ -1,14 +1,22 @@
-import { useEffect, useState } from "react";
-import Confetti from "react-confetti";
+import dynamic from "next/dynamic";
+
+const WindowConfetti = dynamic(() => import("../components/window-confetti"), {
+  ssr: false,
+});
 
 const TABNEWS_URL = "https://www.tabnews.com.br";
 
-export async function getServerSideProps() {
+const REVALIDATE_SECONDS = 60;
+const REVALIDATE_ON_ERROR_SECONDS = 10;
+const FETCH_TIMEOUT_MS = 5000;
+
+export async function getStaticProps() {
   let totalContents = null;
 
   try {
     const response = await fetch(
       `${TABNEWS_URL}/api/v1/contents?strategy=new&per_page=1`,
+      { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) },
     );
     const totalRows = response.headers.get("x-pagination-total-rows");
     if (response.ok && totalRows !== null) {
@@ -18,21 +26,14 @@ export async function getServerSideProps() {
     console.error("Falha ao consultar a API do TabNews:", error);
   }
 
-  return { props: { totalContents } };
+  return {
+    props: { totalContents },
+    revalidate:
+      totalContents !== null ? REVALIDATE_SECONDS : REVALIDATE_ON_ERROR_SECONDS,
+  };
 }
 
 function Home({ totalContents }) {
-  const [windowSize, setWindowSize] = useState(null);
-
-  useEffect(() => {
-    function updateSize() {
-      setWindowSize({ width: window.innerWidth, height: window.innerHeight });
-    }
-    updateSize();
-    window.addEventListener("resize", updateSize);
-    return () => window.removeEventListener("resize", updateSize);
-  }, []);
-
   return (
     <main
       style={{
@@ -47,14 +48,7 @@ function Home({ totalContents }) {
         textAlign: "center",
       }}
     >
-      {windowSize && (
-        <Confetti
-          width={windowSize.width}
-          height={windowSize.height}
-          recycle={false}
-          numberOfPieces={400}
-        />
-      )}
+      <WindowConfetti />
 
       <h1>Em construção</h1>
       <p style={{ maxWidth: 640, fontSize: 20, lineHeight: 1.5 }}>
