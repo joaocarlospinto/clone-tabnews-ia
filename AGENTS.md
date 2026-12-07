@@ -11,6 +11,16 @@ A clone of https://tabnews.com.br built for the https://curso.dev course, implem
 - `npm run dev` — dev server on port 3000
 - `npm run build` — production build
 - `npm run start` — serve the production build
+- `npm run lint` — run ESLint
+- `npm run format` — format all files with Prettier
+- `npm run format:check` — check formatting without writing
+
+## Linting and formatting
+
+- ESLint uses the flat config in `eslint.config.mjs`, following the official Next.js docs: `eslint-config-next/core-web-vitals` plus `eslint-config-prettier/flat` to turn off rules that conflict with Prettier. `next lint` was removed in Next.js 16; use the ESLint CLI.
+- Prettier runs with its default options (no `.prettierrc`). `.prettierignore` excludes `.agents`, `.claude` and `skills-lock.json` (vendored third-party skill files); `.gitignore` entries are ignored automatically.
+- Before finishing a change, run `npm run format` and `npm run lint`.
+- Dev dependencies are pinned to exact versions, like `next` (install with `npm i -D --save-exact`).
 
 ## Architecture
 
