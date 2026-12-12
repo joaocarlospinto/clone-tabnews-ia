@@ -33,11 +33,6 @@ describe("GET /api/v1/status", () => {
     );
   });
 
-  // Has no `expect` on purpose, to see the ESLint check fail.
-  test("responde em JSON", async () => {
-    await getStatus();
-  });
-
   test("conta as conexões abertas no banco", async () => {
     const clients = [];
 

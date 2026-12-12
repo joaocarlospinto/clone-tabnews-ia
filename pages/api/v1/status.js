@@ -14,9 +14,7 @@ const DATABASE_STATUS_QUERY = `
 
 export default async function status(request, response) {
   const result = await query(DATABASE_STATUS_QUERY);
-  const { max_connections, opened_connections } = result.rows[0];
-  // Wrong on purpose, to see the Vitest check fail.
-  const version = "18.0";
+  const { version, max_connections, opened_connections } = result.rows[0];
 
   response.status(200).json({
     updated_at: new Date().toISOString(),
