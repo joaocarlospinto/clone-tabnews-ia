@@ -12,6 +12,10 @@ const nextBin = require.resolve("next/dist/bin/next");
 // Starts the production server (`next start`) built by `next build`, waits
 // until it answers, and returns a teardown function that shuts it down.
 export default async function setup({ provide }) {
+  // `next start` does not read `.env.development`. The server and the test
+  // workers inherit these variables; ones already set are kept.
+  process.loadEnvFile(".env.development");
+
   const server = spawn(process.execPath, [nextBin, "start", "-p", PORT], {
     stdio: ["ignore", "inherit", "inherit"],
   });
